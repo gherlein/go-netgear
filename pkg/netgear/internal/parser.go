@@ -414,9 +414,10 @@ func ExtractSeedValue(content string) string {
 	return ""
 }
 
-// loginRedirectPattern matches the script GS316 firmware returns instead of a
-// page when the session token is unknown or has expired.
-var loginRedirectPattern = regexp.MustCompile(`top\.location\.href\s*=\s*["']/wmi/login["']`)
+// loginRedirectPattern matches the script GS316 (/wmi/login) and GS30x
+// (/login.cgi) firmware return instead of a page when the session token is
+// unknown or has expired.
+var loginRedirectPattern = regexp.MustCompile(`top\.location\.href\s*=\s*["']/(wmi/login|login\.cgi)["']`)
 
 // IsLoginRedirect reports whether content is the switch sending the browser
 // back to its login page, which means the session is no longer valid.
